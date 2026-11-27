@@ -1,0 +1,10 @@
+node_modules/
+frontend/build/
+frontend/dist/
+.env
+.env.*
+*.exe
+
+backend/much-to-do
+backend/.env
+frontend/.env
