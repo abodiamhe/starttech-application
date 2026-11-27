@@ -1,0 +1,7 @@
+.env
+.env.*
+.git
+*.md
+Makefile
+much-to-do
+bin/
