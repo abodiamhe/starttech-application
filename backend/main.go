@@ -56,7 +56,7 @@ func main() {
 	// --- Logger ---
 	// This must be initialized before any other component that might log.
 	logger.InitLogger(cfg)
-	slog.Info("Logger initialized", "level", cfg.LogLevel, "format", cfg.LogFormat)
+	slog.Info("Logger initialized", "log_level", cfg.LogLevel, "format", cfg.LogFormat)
 
 	// 2. Connect to Database
 	dbClient, err := database.ConnectMongo(cfg.MongoURI, cfg.DBName)
