@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+  labels:
+    app: backend-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: backend-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: backend-api
+          # The pipeline replaces this whole line with the new git-SHA tag
+          image: 112859066309.dkr.ecr.eu-west-1.amazonaws.com/starttech-backend-api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: DB_NAME
+              value: much_todo_db
+            - name: ENABLE_CACHE
+              value: "true"
+            - name: REDIS_HOST
+              value: starttech-redis.zyrbgx.0001.euw1.cache.amazonaws.com
+            - name: LOG_FORMAT
+              value: json
+            - name: LOG_LEVEL
+              value: INFO
+            - name: SECURE_COOKIE
+              value: "true"
+            - name: COOKIE_DOMAINS
+              value: d3qye1zegm5w5q.cloudfront.net
+            - name: ALLOWED_ORIGINS
+              value: https://d3qye1zegm5w5q.cloudfront.net
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secrets
+                  key: MONGO_URI
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secrets
+                  key: JWT_SECRET_KEY
+          # Liveness: is the process alive? No dependencies, so a database outage doesn't restart pods.
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          # Readiness: can it serve traffic? Checks Mongo and Redis via /health.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
