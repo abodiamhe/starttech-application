@@ -44,9 +44,9 @@ spec:
             - name: SECURE_COOKIE
               value: "true"
             - name: COOKIE_DOMAINS
-              value: d3qye1zegm5w5q.cloudfront.net
+              value: d1ay1upk2ezfea.cloudfront.net
             - name: ALLOWED_ORIGINS
-              value: https://d3qye1zegm5w5q.cloudfront.net
+              value: https://d1ay1upk2ezfea.cloudfront.net
             - name: MONGO_URI
               valueFrom:
                 secretKeyRef:
