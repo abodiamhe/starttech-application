@@ -57,6 +57,7 @@ spec:
                 secretKeyRef:
                   name: backend-secrets
                   key: JWT_SECRET_KEY
+                  
           # Liveness: is the process alive? No dependencies, so a database outage doesn't restart pods.
           livenessProbe:
             httpGet:
